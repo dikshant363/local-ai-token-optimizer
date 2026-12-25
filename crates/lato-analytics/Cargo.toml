@@ -1,0 +1,12 @@
+[package]
+name = "lato-analytics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lato-cache.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

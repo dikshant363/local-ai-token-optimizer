@@ -1,0 +1,107 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/lato-core",
+    "crates/lato-cache",
+    "crates/lato-storage",
+    "crates/lato-context",
+    "crates/lato-optimizer",
+    "crates/lato-embeddings",
+    "crates/lato-providers",
+    "crates/lato-gateway",
+    "crates/lato-ipc",
+    "crates/lato-mcp",
+    "crates/lato-integrations",
+    "crates/lato-analytics",
+    "crates/lato-security",
+    "crates/lato-cli",
+    "crates/lato-service",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/dikshant363/local-ai-token-optimizer"
+authors = ["LATO Contributors"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+
+[workspace.dependencies]
+# Async runtime (M1: sync/rt; M2+: Unix socket IPC & signal handling)
+tokio = { version = "1.44", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "signal"] }
+
+# HTTP gateway & provider clients (M3)
+axum = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+futures-util = "0.3"
+bytes = "1.10"
+
+# Serialization & configuration
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# Hashing & cryptography
+blake3 = "1.8"
+sha2 = "0.10"
+hex = "0.4"
+
+# SQLite storage & embedded migrations
+rusqlite = { version = "0.33", features = ["bundled"] }
+refinery = { version = "0.8", features = ["rusqlite"] }
+
+# Compression for cached response blobs
+zstd = "0.13"
+
+# Security & secret redaction (linear-time regex, no backtracking)
+regex = "1.11"
+
+# CLI
+clap = { version = "4.5", features = ["derive"] }
+
+# Errors & observability
+thiserror = "2.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Utilities
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6.0"
+
+# Testing & benchmarking
+tempfile = "3.17"
+criterion = { version = "0.5", features = ["html_reports"] }
+
+# Internal workspace crates
+lato-security = { path = "crates/lato-security" }
+lato-storage = { path = "crates/lato-storage" }
+lato-cache = { path = "crates/lato-cache" }
+lato-core = { path = "crates/lato-core" }
+lato-ipc = { path = "crates/lato-ipc" }
+lato-analytics = { path = "crates/lato-analytics" }
+lato-providers = { path = "crates/lato-providers" }
+lato-gateway = { path = "crates/lato-gateway" }
+lato-embeddings = { path = "crates/lato-embeddings" }
+lato-context = { path = "crates/lato-context" }
+lato-optimizer = { path = "crates/lato-optimizer" }
+lato-mcp = { path = "crates/lato-mcp" }
+lato-integrations = { path = "crates/lato-integrations" }
+
+# Measured Apple Silicon release profile
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+opt-level = 3
+
+[profile.bench]
+lto = "thin"
+codegen-units = 1

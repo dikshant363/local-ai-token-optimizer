@@ -1,0 +1,27 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Local runtime data & secrets
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+/data/
+/blobs/
+
+# macOS
+.DS_Store
+*.swp
+*.swo
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+DerivedData/
+/macos/.build/
+
+# Benchmarks & temporary outputs
+/target/criterion/
+
+# Local reference screenshots captured during planning
+/SCR-*.png

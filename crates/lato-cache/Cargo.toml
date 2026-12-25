@@ -1,0 +1,30 @@
+[package]
+name = "lato-cache"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lato-storage.workspace = true
+lato-embeddings.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+blake3.workspace = true
+sha2.workspace = true
+hex.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+chrono.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "exact_cache"
+harness = false
+
+[lints]
+workspace = true

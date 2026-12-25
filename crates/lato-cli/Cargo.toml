@@ -1,0 +1,28 @@
+[package]
+name = "lato-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "lato"
+path = "src/main.rs"
+
+[dependencies]
+lato-core.workspace = true
+lato-cache.workspace = true
+lato-storage.workspace = true
+lato-security.workspace = true
+lato-ipc.workspace = true
+lato-mcp.workspace = true
+lato-integrations.workspace = true
+clap.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

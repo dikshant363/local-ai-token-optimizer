@@ -1,0 +1,24 @@
+[package]
+name = "lato-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lato-security.workspace = true
+rusqlite.workspace = true
+refinery.workspace = true
+zstd.workspace = true
+blake3.workspace = true
+sha2.workspace = true
+hex.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

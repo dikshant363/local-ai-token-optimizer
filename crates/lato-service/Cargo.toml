@@ -1,0 +1,27 @@
+[package]
+name = "lato-service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "lato-service"
+path = "src/main.rs"
+
+[dependencies]
+lato-core.workspace = true
+lato-cache.workspace = true
+lato-storage.workspace = true
+lato-security.workspace = true
+lato-ipc.workspace = true
+tokio.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

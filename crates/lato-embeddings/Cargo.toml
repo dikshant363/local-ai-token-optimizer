@@ -1,0 +1,27 @@
+[package]
+name = "lato-embeddings"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Real Candle + BERT safetensors local embedding inference (CPU fallback always enabled).
+# Enable with `--features candle` or `--features metal` when building with local model weights.
+candle = []
+metal = ["candle"]
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "vector_search"
+harness = false
+
+[lints]
+workspace = true
