@@ -102,8 +102,9 @@ pub fn decode_f32_le(bytes: &[u8], expected_dims: usize) -> EmbeddingResult<Vec<
         )));
     }
     let mut out = Vec::with_capacity(expected_dims);
-    for chunk in bytes.chunks_exact(4) {
-        let val = f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
+    let (chunks, _) = bytes.as_chunks::<4>();
+    for chunk in chunks {
+        let val = f32::from_le_bytes(*chunk);
         if !val.is_finite() {
             return Err(EmbeddingError::CorruptBlob(
                 "decoded embedding contains NaN or Infinity".into(),
