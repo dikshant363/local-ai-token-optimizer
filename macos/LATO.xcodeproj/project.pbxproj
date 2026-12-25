@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0716DEC4219A7DE27B585259 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2733FFBFB1278864ADAB9665 /* Assets.xcassets */; };
 		0DBB27D9F48A4D87C095EDFE /* IPCProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 361C9F2B2688B51C2B61ABF2 /* IPCProtocolTests.swift */; };
 		0EDB2561712BC4648CB7AE9E /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C156FE6DF80A129FC60CDD8 /* KeychainService.swift */; };
 		47A3AE20B9A0BF79470F91BA /* AnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C13BA390DED22798583A777 /* AnalyticsView.swift */; };
@@ -40,6 +41,7 @@
 		0E824697E83E8EB859D2FF16 /* ProvidersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProvidersView.swift; sourceTree = "<group>"; };
 		16E28EBAE98CE0E2DDC2BEEE /* SecondaryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondaryViews.swift; sourceTree = "<group>"; };
 		1C156FE6DF80A129FC60CDD8 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		2733FFBFB1278864ADAB9665 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		361C9F2B2688B51C2B61ABF2 /* IPCProtocolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPCProtocolTests.swift; sourceTree = "<group>"; };
 		36AE1B1C9875476B2E870748 /* LATOApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LATOApp.swift; sourceTree = "<group>"; };
 		4CBFFED5EC008B95D19FFE68 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
@@ -104,6 +106,14 @@
 			path = ViewModels;
 			sourceTree = "<group>";
 		};
+		ABFD0D05D34E752B466B9637 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2733FFBFB1278864ADAB9665 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		BC3C3DB28A8D451F5640137A /* LATOTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -132,6 +142,7 @@
 				7FE00ED3792611E8C7D7D81D /* App */,
 				DC4D10F820D0D7367E685E4F /* IPC */,
 				ECA47E0E7741BD2FD1CFC5AF /* MenuBar */,
+				ABFD0D05D34E752B466B9637 /* Resources */,
 				0490BA358648F5D99AD2E7CD /* Services */,
 				A1BBB3C4155CC8646D2844DE /* ViewModels */,
 				BF81377E5982C2AC8AC75334 /* Views */,
@@ -164,6 +175,7 @@
 			buildConfigurationList = D790632F16813553AAE45166 /* Build configuration list for PBXNativeTarget "LATO" */;
 			buildPhases = (
 				1C3824661D94794CC0399D51 /* Sources */,
+				2F1F9171937C35FC2D9AD90B /* Resources */,
 			);
 			buildRules = (
 			);
@@ -224,6 +236,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2F1F9171937C35FC2D9AD90B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0716DEC4219A7DE27B585259 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1C3824661D94794CC0399D51 /* Sources */ = {

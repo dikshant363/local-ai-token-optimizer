@@ -20,6 +20,7 @@ targets:
       - path: LATO
         excludes:
           - Resources/Info.plist
+          - Resources/AppIcon.icns
     info:
       path: LATO/Resources/Info.plist
     settings:
@@ -28,6 +29,7 @@ targets:
         PRODUCT_NAME: LATO
         GENERATE_INFOPLIST_FILE: NO
         COMBINE_HIDPI_IMAGES: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
   LATOTests:
     type: bundle.unit-test
     platform: macOS
