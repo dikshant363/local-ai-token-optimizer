@@ -1,8 +1,6 @@
 # LATO — Local AI Token Optimizer
 
-Native macOS + Rust local-first AI token optimization system.
-
-Repository: https://github.com/dikshant363/local-ai-token-optimizer
+A local-first native macOS (SwiftUI) and Rust AI token optimization engine with persistent exact/semantic caching, multi-provider routing (OpenAI, Anthropic, Gemini), incremental Git context indexing, prompt optimization, and an MCP server. Zero cloud database, zero default telemetry, macOS Keychain credentials, and Unix Domain Socket IPC — download the Apple Silicon app from [Releases](https://github.com/dikshant363/local-ai-token-optimizer/releases/tag/v0.1.0).
 
 ## Current Status: Milestones M1–M10 Complete
 
@@ -23,7 +21,7 @@ Repository: https://github.com/dikshant363/local-ai-token-optimizer
 | `lato-mcp` | Stdio JSON-RPC 2.0 MCP server (`2024-11-05`) with 8 explicit tools | Implemented (M8) |
 | `lato-integrations` | Claude Code, Gemini CLI, Antigravity MCP config generators + GitHub diff helper | Implemented (M8) |
 | `lato-cli` | `lato` CLI (`init`, `status`, `config`, `fingerprint`, `cache`, `service`, `mcp`, `integrations`, `demo`) | Implemented (M1–M8) |
-| `macos/` | Swift 6 + SwiftUI app (`LATO.xcodeproj` via XcodeGen, 11 screens, menu bar, macOS Keychain, Unix socket IPC, Swift Testing tests) | Authored; `LATOCore` + `LATOTests` verified (GUI build requires full Xcode) |
+| `macos/` | Swift 6 + SwiftUI app (`LATO.xcodeproj` via XcodeGen, 11 screens, menu bar, macOS Keychain, Unix socket IPC, Swift Testing tests) | Built & tested on GitHub Actions (`macos-15`, Xcode 16.4); downloadable at [v0.1.0 Release](https://github.com/dikshant363/local-ai-token-optimizer/releases/tag/v0.1.0) |
 
 ## Quick Start
 
