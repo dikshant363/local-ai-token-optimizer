@@ -4,14 +4,14 @@ Native macOS + Rust local-first AI token optimization system.
 
 Repository: https://github.com/dikshant363/local-ai-token-optimizer
 
-## Current Status: Milestones M1–M9 Complete
+## Current Status: Milestones M1–M10 Complete
 
 | Crate | Purpose | Status |
 |---|---|---|
 | `lato-security` | Linear-time secret detection, log redaction, owner-only Unix permissions (`0700`/`0600`) | Implemented (M1, audited) |
 | `lato-storage` | Bundled SQLite (WAL, Refinery migrations v1–v3), content-addressed zstd blob store, bounded decompression, atomic writes, GC | Implemented (M1, audited) |
 | `lato-cache` | Exact cache (BLAKE3 + SHA-256, TTL, LRU quota, single-flight dedup) + opt-in safety-gated semantic cache (7-day TTL, model-version isolation) | Implemented (M1, M4) |
-| `lato-core` | TOML config, canonical normalization, fingerprinting, deterministic policy engine, `LatoEngine` | Implemented (M1, M2) |
+| `lato-core` | TOML config, canonical normalization, fingerprinting, deterministic policy engine, `LatoEngine`, reversible autonomous optimizer (`autonomy`) | Implemented (M1, M2, M10) |
 | `lato-ipc` | Versioned length-prefixed Unix Domain Socket protocol (`v1`), `peer_cred()` UID auth, bounded concurrency | Implemented (M2) |
 | `lato-service` | Tokio background daemon, startup crash recovery, WAL checkpoints, PID/socket guards, scheduled cleanup | Implemented (M2) |
 | `lato-providers` | OpenAI, Anthropic, Gemini (`x-goog-api-key` header only), OpenAI-compatible adapters, streaming, retries, secret-redacted errors | Implemented (M3) |
