@@ -1,0 +1,29 @@
+name: macOS SwiftUI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: macos
+        run: xcodegen generate
+
+      - name: Build & test LATO.xcodeproj (no code signing)
+        working-directory: macos
+        run: >
+          xcodebuild test
+          -project LATO.xcodeproj
+          -scheme LATO
+          -destination 'platform=macOS,arch=arm64'
+          CODE_SIGNING_ALLOWED=NO

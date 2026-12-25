@@ -2,52 +2,58 @@
 
 Native macOS + Rust local-first AI token optimization system.
 
-## Current Status: Milestone 1 (M1) — Rust Foundation & Exact Cache
+Repository: https://github.com/dikshant363/local-ai-token-optimizer
 
-M1 delivers:
-- Modular Cargo workspace matching the target architecture.
-- `lato-security`: Linear-time secret detection, log redaction, and owner-only Unix filesystem permissions.
-- `lato-storage`: Bundled SQLite (WAL mode, embedded Refinery migrations, atomic transactions, integrity checks) and content-addressed filesystem `BlobStore` (BLAKE3, SHA-256 verification, zstd compression, atomic writes, orphan GC).
-- `lato-cache`: Persistent exact cache with namespace isolation, TTL expiration, LRU eviction, disk quota enforcement, targeted invalidation, full purge, consistency verification, honest metrics recording, and concurrent in-flight request deduplication.
-- `lato-core`: TOML configuration, canonical request normalization, BLAKE3/SHA-256 fingerprinting, deterministic safety/bypass policy engine, and `LatoEngine` cache-aside orchestrator.
-- `lato-cli`: Command-line interface (`lato`) for initialization, configuration, fingerprinting, cache operations, integrity verification, and an explicit mock-provider verification flow.
+## Current Status: Milestones M1–M9 Complete
 
-Crates for M2–M10 (`lato-service`, `lato-ipc`, `lato-providers`, `lato-gateway`, `lato-embeddings`, `lato-context`, `lato-optimizer`, `lato-analytics`, `lato-mcp`, `lato-integrations`) are scaffolded as honest placeholders with `STATUS = "NOT_IMPLEMENTED"`.
+| Crate | Purpose | Status |
+|---|---|---|
+| `lato-security` | Linear-time secret detection, log redaction, owner-only Unix permissions (`0700`/`0600`) | Implemented (M1, audited) |
+| `lato-storage` | Bundled SQLite (WAL, Refinery migrations v1–v3), content-addressed zstd blob store, bounded decompression, atomic writes, GC | Implemented (M1, audited) |
+| `lato-cache` | Exact cache (BLAKE3 + SHA-256, TTL, LRU quota, single-flight dedup) + opt-in safety-gated semantic cache (7-day TTL, model-version isolation) | Implemented (M1, M4) |
+| `lato-core` | TOML config, canonical normalization, fingerprinting, deterministic policy engine, `LatoEngine` | Implemented (M1, M2) |
+| `lato-ipc` | Versioned length-prefixed Unix Domain Socket protocol (`v1`), `peer_cred()` UID auth, bounded concurrency | Implemented (M2) |
+| `lato-service` | Tokio background daemon, startup crash recovery, WAL checkpoints, PID/socket guards, scheduled cleanup | Implemented (M2) |
+| `lato-providers` | OpenAI, Anthropic, Gemini (`x-goog-api-key` header only), OpenAI-compatible adapters, streaming, retries, secret-redacted errors | Implemented (M3) |
+| `lato-gateway` | Loopback-only Axum HTTP gateway (`/v1/chat/completions`, SSE passthrough, optional constant-time auth) | Implemented (M3) |
+| `lato-analytics` | Separated actual vs avoided token counters, transparent editable pricing table | Implemented (M3) |
+| `lato-embeddings` | Model-version tracking, Metal/CPU fallback selection, exact cosine/top-k search, lazy load/unload (Candle weights pending local model validation) | Foundation Complete (M4) |
+| `lato-context` | Safe Git discovery/diff, `.gitignore` scanner, secret exclusion, chunker, symbol extraction, incremental SQLite index (0 unchanged re-indexed), snapshots | Implemented (M5) |
+| `lato-optimizer` | Honest token estimator (`is_estimate=true`), deduplication, incremental delta, code-fence-safe compression, auditable reports | Implemented (M6) |
+| `lato-mcp` | Stdio JSON-RPC 2.0 MCP server (`2024-11-05`) with 8 explicit tools | Implemented (M8) |
+| `lato-integrations` | Claude Code, Gemini CLI, Antigravity MCP config generators + GitHub diff helper | Implemented (M8) |
+| `lato-cli` | `lato` CLI (`init`, `status`, `config`, `fingerprint`, `cache`, `service`, `mcp`, `integrations`, `demo`) | Implemented (M1–M8) |
+| `macos/` | Swift 6 + SwiftUI app (`LATO.xcodeproj` via XcodeGen, 11 screens, menu bar, macOS Keychain, Unix socket IPC, Swift Testing tests) | Authored; `LATOCore` + `LATOTests` verified (GUI build requires full Xcode) |
 
-## Build & Test
+## Quick Start
 
 ```bash
-cargo build --workspace
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
-cargo bench -p lato-cache
+cargo build --release --target aarch64-apple-darwin -p lato-cli -p lato-service
+
+# Run demo or start daemon
+./target/aarch64-apple-darwin/release/lato demo
+./target/aarch64-apple-darwin/release/lato-service
+./target/aarch64-apple-darwin/release/lato service status
+
+# Generate MCP config for Claude Code / Gemini CLI / Antigravity
+./target/aarch64-apple-darwin/release/lato integrations claude-code
+./target/aarch64-apple-darwin/release/lato integrations gemini-cli
+./target/aarch64-apple-darwin/release/lato integrations antigravity
+
+# Package release tarball + SHA-256 checksum
+./scripts/build-release.sh
 ```
 
-## CLI Quick Start
+## Documentation
 
-```bash
-cargo run -p lato-cli -- init
-cargo run -p lato-cli -- status
-cargo run -p lato-cli -- demo
-```
-
-## Major Dependencies (M1)
-
-| Crate | Purpose |
-|---|---|
-| `rusqlite` (bundled) | Embedded SQLite without system dependency |
-| `refinery` | Embedded, versioned SQLite schema migrations |
-| `blake3` | Fast 256-bit content fingerprinting (cache keys & blob IDs) |
-| `sha2` / `hex` | SHA-256 digests for cryptographic interoperability & verification |
-| `zstd` | Fast compression for stored response blobs |
-| `serde` / `serde_json` / `toml` | Canonical request serialization & configuration |
-| `regex` | Linear-time secret detection & log redaction |
-| `tokio` | Async runtime & concurrency primitives for in-flight deduplication |
-| `clap` | Structured CLI parsing |
-| `thiserror` / `anyhow` | Structured library & CLI error handling |
-| `tracing` / `tracing-subscriber` | Structured diagnostics |
-| `chrono` / `dirs` | Timestamps & platform-native macOS storage directories |
-| `tempfile` / `criterion` | Test isolation & statistical cache benchmarks (dev only) |
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- [docs/IPC_PROTOCOL.md](docs/IPC_PROTOCOL.md)
+- [docs/PROVIDERS.md](docs/PROVIDERS.md)
+- [docs/SECURITY.md](docs/SECURITY.md)
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md)
+- [docs/ROADMAP.md](docs/ROADMAP.md)
 
 ## License
 
