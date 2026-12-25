@@ -4,12 +4,18 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
 
 permissions:
   contents: write
 
 jobs:
-  release-arm64:
+  release-macos-arm64:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -19,13 +25,68 @@ jobs:
         with:
           targets: aarch64-apple-darwin
 
-      - name: Build ARM64 release artifacts and checksums
+      - name: Cache Cargo registry & build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build Rust ARM64 release binaries
         run: ./scripts/build-release.sh
 
-      - name: Create draft GitHub Release
+      - name: Generate Xcode project
+        working-directory: macos
+        run: xcodegen generate
+
+      - name: Build native LATO.app (Release, arm64)
+        working-directory: macos
+        run: |
+          xcodebuild build \
+            -project LATO.xcodeproj \
+            -scheme LATO \
+            -configuration Release \
+            -destination 'platform=macOS,arch=arm64' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Bundle Rust CLI & daemon helpers inside LATO.app and package DMG/ZIP
+        run: |
+          APP_SRC="macos/build/Build/Products/Release/LATO.app"
+          test -d "${APP_SRC}"
+          mkdir -p "${APP_SRC}/Contents/Helpers"
+          cp target/aarch64-apple-darwin/release/lato "${APP_SRC}/Contents/Helpers/"
+          cp target/aarch64-apple-darwin/release/lato-service "${APP_SRC}/Contents/Helpers/"
+
+          # Ad-hoc sign so macOS sees a structurally consistent bundle (NOT Developer ID notarized).
+          codesign --force --deep --sign - "${APP_SRC}"
+
+          # Create DMG and ZIP archives in dist/
+          hdiutil create -volname "LATO" -srcfolder "${APP_SRC}" -ov -format UDZO dist/LATO-arm64.dmg
+          ditto -c -k --sequesterRsrc --keepParent "${APP_SRC}" dist/LATO-arm64.app.zip
+
+          # Update checksums covering every downloadable artifact
+          (cd dist && shasum -a 256 LATO-arm64.dmg LATO-arm64.app.zip lato-aarch64-apple-darwin.tar.gz > SHA256SUMS.txt)
+          ls -lh dist/
+          cat dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release with downloadable macOS app
         uses: softprops/action-gh-release@v2
         with:
-          draft: true
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: "LATO ${{ github.event.inputs.tag || github.ref_name }} (macOS Apple Silicon)"
+          draft: false
+          prerelease: true
+          generate_release_notes: true
+          body: |
+            ## Downloads (Apple Silicon / ARM64)
+            - **`LATO-arm64.dmg`** — Native SwiftUI macOS application (includes bundled `lato` & `lato-service` helpers inside `Contents/Helpers/`)
+            - **`LATO-arm64.app.zip`** — Standalone zipped `LATO.app` bundle
+            - **`lato-aarch64-apple-darwin.tar.gz`** — Rust CLI & background service binaries only
+            - **`SHA256SUMS.txt`** — SHA-256 verification checksums
+
+            > **Note (Gatekeeper):** This pre-release build is **ad-hoc signed** (not Apple Developer ID signed or notarized). On first launch, macOS may require **Right-click → Open** or `xattr -cr /Applications/LATO.app`.
           files: |
+            dist/LATO-arm64.dmg
+            dist/LATO-arm64.app.zip
             dist/lato-aarch64-apple-darwin.tar.gz
             dist/SHA256SUMS.txt

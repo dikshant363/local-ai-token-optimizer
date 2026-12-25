@@ -1,4 +1,6 @@
+#if canImport(LATOCore)
 import LATOCore
+#endif
 import SwiftUI
 
 @main

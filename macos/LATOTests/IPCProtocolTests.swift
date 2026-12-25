@@ -1,5 +1,9 @@
 import Foundation
+#if canImport(LATOCore)
 @testable import LATOCore
+#else
+@testable import LATO
+#endif
 import Testing
 
 @Test func encodesLengthPrefixedPingFrame() throws {

@@ -1,4 +1,6 @@
+#if canImport(LATOCore)
 import LATOCore
+#endif
 import Observation
 import ServiceManagement
 import SwiftUI
